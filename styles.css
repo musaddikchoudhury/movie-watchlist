@@ -1,0 +1,158 @@
+/* --- Base Styles --- */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #121212; /* Deep dark background */
+  margin: 0;
+  padding: 0;
+  color: #e0e0e0; /* Light grey text for readability */
+}
+
+header {
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* --- 1. A centered <main> with max-width and padding --- */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #1e1e1e; /* Slightly lighter dark shade for contrast */
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); /* Stronger shadow for depth in dark mode */
+}
+
+/* --- 2. The form should sit side by side --- */
+#movie-form {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+#movie-form input {
+  flex: 1;
+  padding: 10px;
+  background-color: #2a2a2a; /* Dark inputs */
+  color: #ffffff;
+  border: 1px solid #444; /* Subtle borders */
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+#movie-form input::placeholder {
+  color: #888; /* Dimmed placeholder text */
+}
+
+/* --- 3. Filter buttons distinct from the add button --- */
+#add-btn {
+  background-color: #e50914; /* Vibrant Red */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+#add-btn:hover {
+  background-color: #f6121d; /* Brighter red on hover */
+}
+
+#filter-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #333;
+}
+
+.filter-btn, #clear-watched-btn {
+  background-color: #2a2a2a; /* Neutral dark for inactive states */
+  color: #e0e0e0;
+  border: 1px solid #444;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover, #clear-watched-btn:hover {
+  background-color: #e50914; /* Turns red on hover */
+  color: white;
+  border-color: #e50914;
+}
+
+/* --- 4. #movie-list items should look like cards --- */
+#movie-list {
+  list-style: none; 
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.movie-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  background-color: #252525; /* Distinct card background */
+}
+
+/* Inner card styling for the info and actions */
+.movie-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.movie-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ffffff; /* Bright white for primary text */
+}
+
+.movie-genre {
+  font-size: 0.9rem;
+  color: #999; /* Muted text for secondary info */
+}
+
+.movie-actions button {
+  margin-left: 10px;
+  padding: 6px 12px;
+  background-color: #b20710; /* Darker red for action buttons to not overpower the UI */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.movie-actions button:hover {
+  background-color: #e50914; /* Pop of bright red on hover */
+}
+
+/* --- 5. Mandatory Classes for JavaScript --- */
+
+/* Applied to the <li> when a movie is marked watched */
+.watched {
+  opacity: 0.4; /* Slightly more faded for dark mode */
+  text-decoration: line-through;
+  color: #777; 
+}
+
+/* Applied to whichever filter button is currently active */
+.active-filter {
+  background-color: #e50914; /* Active filter stays vibrant red */
+  color: white;
+  border-color: #e50914;
+}
+
+/* Applied to cards that don't match the current filter — hides them */
+.filtered-out {
+  display: none;
+}
