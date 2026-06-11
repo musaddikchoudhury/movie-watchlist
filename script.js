@@ -69,5 +69,66 @@ movieForm.addEventListener("submit", (event) => {
   // 6. Don't build cards yet — that's Phase 4
 })
 
+function createMovieCard(title, genre) {
 
+    // 1. Create the outer <li>
+    const li = document.createElement("li");
+    
+    //    - give it the class "movie-card"
+    li.classList.add("movie-card");
+    
+    //    - use setAttribute to set data-genre to the genre value
+    li.setAttribute("data-genre", genre);
+  
+  // ... on to step 2!
+}
 
+// 2. Create a <div> for the info section — class "movie-info"
+  const infoDiv = document.createElement("div");
+  infoDiv.classList.add("movie-info");
+        
+  // Inside it, create two <span> elements:
+  
+  // - one with class "movie-title" — set its textContent to title
+  const titleSpan = document.createElement("span");
+  titleSpan.classList.add("movie-title");
+  titleSpan.textContent = title;
+  
+  // - one with class "movie-genre" — set its textContent to genre (show "No genre" if empty)
+  const genreSpan = document.createElement("span");
+  genreSpan.classList.add("movie-genre");
+  
+  // Using the || (OR) operator is a great shortcut here! 
+  // If 'genre' is empty, it falls back to "No genre"
+  genreSpan.textContent = genre || "No genre"; 
+  
+  // Append both spans into the info div
+  infoDiv.appendChild(titleSpan);
+  infoDiv.appendChild(genreSpan);
+  
+  // Alternatively, you can append them both at once using .append()
+  // infoDiv.append(titleSpan, genreSpan);
+
+  // 3. Create a <div> for the buttons — class "movie-actions"
+  const actionsDiv = document.createElement("div");
+  actionsDiv.classList.add("movie-actions");
+  //    Inside it, create two <button> elements:
+  //    - one with class "watch-btn" — textContent "Mark Watched"
+        const watchBtn = document.createElement("button");
+        watchBtn.classList.add("watch-btn");
+        watchBtn.textContent = "Mark Watched";
+  //    - one with class "remove-btn" — textContent "Remove"
+        const removeBtn = document.createElement("button");
+        removeBtn.classList.add("remove-btn");
+        watchBtn.textContent = "Remove";
+  //    Append both buttons into the actions div
+        actionsDiv.append(watchBtn, removeBtn);
+
+  // 4. Append the info div and actions div into the <li>
+    li.appendChild(infoDiv);
+    li.appendChild(actionsDiv);
+
+  // 5. return the card — do NOT append it here
+  return;
+  //    The function's job is to build and return. Appending is the caller's job.
+}
